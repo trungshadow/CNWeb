@@ -1,0 +1,671 @@
+/* =========================================================
+   CHRISTMAS BOOKSTORE 2026 - FESTIVE EDITORIAL DESIGN SYSTEM
+   ========================================================= */
+
+/* Top Festive Announcement Bar */
+.xmas-topbar {
+  background: linear-gradient(90deg, var(--xmas-red-dark), var(--xmas-red), var(--xmas-red-dark));
+  color: #fff;
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  border-bottom: 1px solid rgba(231, 203, 131, 0.35);
+  position: relative;
+  z-index: 1031;
+}
+
+.xmas-topbar-gold {
+  color: var(--xmas-gold-light);
+  font-weight: 700;
+}
+
+/* Main Header Navbar */
+.xmas-navbar {
+  background: linear-gradient(180deg, var(--xmas-green) 0%, var(--xmas-green-dark) 100%);
+  border-bottom: 2px solid var(--xmas-gold);
+  box-shadow: 0 8px 28px rgba(9, 38, 29, 0.25);
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+.xmas-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #fff !important;
+}
+
+.xmas-brand-text {
+  line-height: 1.05;
+}
+
+.xmas-brand-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  color: #fff;
+  display: block;
+}
+
+.xmas-brand-year {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  color: var(--xmas-gold-light);
+  font-weight: 700;
+  text-transform: uppercase;
+  display: block;
+}
+
+.xmas-nav-link {
+  color: rgba(255, 255, 255, 0.88) !important;
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 0.5rem 0.72rem !important;
+  border-radius: 999px;
+  transition: background-color 0.18s ease, color 0.18s ease;
+  white-space: nowrap;
+}
+
+.xmas-nav-link:hover,
+.xmas-nav-link.active {
+  color: var(--xmas-gold-light) !important;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.xmas-nav-link-holiday {
+  color: var(--xmas-gold-light) !important;
+  border: 1px solid rgba(231, 203, 131, 0.45);
+  background: rgba(139, 30, 36, 0.55);
+}
+
+.xmas-nav-link-holiday:hover,
+.xmas-nav-link-holiday.active {
+  background: var(--xmas-red);
+  color: #fff !important;
+}
+
+.xmas-cart-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(231, 203, 131, 0.45);
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.42rem 0.9rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: all 0.18s ease;
+}
+
+.xmas-cart-btn:hover {
+  background: var(--xmas-gold);
+  color: var(--xmas-green-dark);
+}
+
+.xmas-cart-badge {
+  background: var(--xmas-red);
+  color: #fff;
+  font-size: 0.72rem;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  border: 1px solid var(--xmas-gold-light);
+}
+
+/* Snowfall Effect (GPU-friendly & subtle) */
+.xmas-snow-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.xmas-snowflake {
+  position: absolute;
+  top: -16px;
+  color: rgba(255, 255, 255, 0.78);
+  text-shadow: 0 0 6px rgba(201, 160, 67, 0.35);
+  animation-name: xmas-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  user-select: none;
+}
+
+@keyframes xmas-fall {
+  0% {
+    transform: translateY(-20px) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  90% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(105vh) translateX(28px) rotate(220deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-snow-container {
+    display: none !important;
+  }
+}
+
+/* Hero Section */
+.xmas-hero {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  background: linear-gradient(125deg, #09261d 0%, #0f3d2e 52%, #591116 100%);
+  color: #fff;
+  box-shadow: 0 22px 54px rgba(9, 38, 29, 0.28);
+  border: 1px solid rgba(231, 203, 131, 0.38);
+}
+
+.xmas-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.34;
+  filter: saturate(1.08);
+}
+
+.xmas-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    rgba(9, 38, 29, 0.92) 0%,
+    rgba(15, 61, 46, 0.78) 48%,
+    rgba(105, 20, 26, 0.7) 100%
+  );
+}
+
+.xmas-hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.xmas-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(231, 203, 131, 0.16);
+  border: 1px solid rgba(231, 203, 131, 0.55);
+  color: var(--xmas-gold-light);
+  border-radius: 999px;
+  padding: 0.35rem 0.95rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.xmas-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.2vw, 3.4rem);
+  line-height: 1.12;
+  font-weight: 800;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+}
+
+.xmas-gold-accent {
+  color: var(--xmas-gold-light);
+}
+
+.xmas-hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  max-width: 520px;
+}
+
+.xmas-hero-stat {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(231, 203, 131, 0.28);
+  border-radius: 14px;
+  padding: 0.75rem 0.9rem;
+  backdrop-filter: blur(4px);
+}
+
+/* Section Headers */
+.xmas-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.xmas-section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--xmas-red);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.xmas-section-title {
+  font-family: var(--font-display);
+  color: var(--xmas-green-dark);
+  font-weight: 800;
+  margin: 0;
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+}
+
+/* Ornamental Divider */
+.xmas-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 2.5rem 0;
+  color: var(--xmas-gold);
+}
+
+.xmas-divider::before,
+.xmas-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--xmas-gold), transparent);
+}
+
+/* Book Cards */
+.xmas-book-card {
+  height: 100%;
+  background: var(--xmas-surface);
+  border: 1px solid var(--xmas-border);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--xmas-shadow);
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.xmas-book-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--xmas-shadow-hover);
+  border-color: var(--xmas-gold);
+}
+
+.xmas-book-media {
+  position: relative;
+  background: linear-gradient(145deg, #f5efe4 0%, #ebe1cf 100%);
+  padding: 1rem 1rem 0.75rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  aspect-ratio: 3 / 3.4;
+  overflow: hidden;
+}
+
+.xmas-book-img {
+  width: 82%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 12px 24px rgba(15, 61, 46, 0.22);
+  transition: transform 0.3s ease;
+}
+
+.xmas-book-card:hover .xmas-book-img {
+  transform: scale(1.04);
+}
+
+.xmas-book-badges {
+  position: absolute;
+  top: 0.7rem;
+  left: 0.7rem;
+  right: 0.7rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+  gap: 0.4rem;
+}
+
+.xmas-badge-sale {
+  background: linear-gradient(135deg, var(--xmas-red), var(--xmas-red-dark));
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  box-shadow: 0 4px 10px rgba(139, 30, 36, 0.3);
+}
+
+.xmas-badge-gift {
+  background: linear-gradient(135deg, var(--xmas-green), var(--xmas-green-dark));
+  color: var(--xmas-gold-light);
+  border: 1px solid rgba(231, 203, 131, 0.55);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.22rem 0.52rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.xmas-book-category {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--xmas-green-mid);
+  font-weight: 700;
+}
+
+.xmas-book-title {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--xmas-ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.55em;
+  line-height: 1.28;
+}
+
+.xmas-price {
+  color: var(--xmas-red);
+  font-weight: 800;
+  font-size: 1.08rem;
+}
+
+.xmas-price-old {
+  color: #8c928e;
+  text-decoration: line-through;
+  font-size: 0.82rem;
+}
+
+/* Category Cards */
+.xmas-cat-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #fff;
+  border: 1px solid var(--xmas-border);
+  border-radius: 16px;
+  padding: 1.2rem;
+  height: 100%;
+  transition: all 0.2s ease;
+  color: var(--xmas-ink);
+  box-shadow: var(--xmas-shadow);
+}
+
+.xmas-cat-card:hover {
+  border-color: var(--xmas-gold);
+  background: linear-gradient(145deg, #fff 0%, var(--xmas-gold-soft) 100%);
+  transform: translateY(-4px);
+  color: var(--xmas-green-dark);
+}
+
+.xmas-cat-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--xmas-green) 0%, var(--xmas-green-mid) 100%);
+  color: var(--xmas-gold-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.85rem;
+}
+
+/* Holiday Promo Banner */
+.xmas-promo-banner {
+  border-radius: 22px;
+  background: linear-gradient(120deg, var(--xmas-red-dark) 0%, var(--xmas-red) 55%, #0f3d2e 100%);
+  color: #fff;
+  border: 1px solid rgba(231, 203, 131, 0.45);
+  box-shadow: 0 18px 40px rgba(105, 20, 26, 0.22);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Special Christmas Section Wrapper */
+.xmas-gift-section {
+  background: linear-gradient(180deg, #0f3d2e 0%, #09261d 100%);
+  border-radius: 24px;
+  padding: 2.25rem;
+  color: #fff;
+  border: 1px solid rgba(231, 203, 131, 0.35);
+  box-shadow: 0 18px 42px rgba(9, 38, 29, 0.22);
+}
+
+.xmas-gift-section .xmas-section-title {
+  color: #fff;
+}
+
+.xmas-gift-section .xmas-section-eyebrow {
+  color: var(--xmas-gold-light);
+}
+
+/* Page Banner (Catalog / Cart / Checkout / Account) */
+.xmas-page-banner {
+  background: linear-gradient(120deg, var(--xmas-green-dark) 0%, var(--xmas-green) 65%, var(--xmas-red-dark) 100%);
+  color: #fff;
+  padding: 2rem 0;
+  border-bottom: 2px solid var(--xmas-gold);
+  margin-bottom: 2rem;
+}
+
+/* Book Detail Cover */
+.xmas-detail-cover-wrap {
+  background: linear-gradient(145deg, #f5efe4 0%, #e7dac3 100%);
+  border-radius: 20px;
+  border: 1px solid var(--xmas-border);
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: var(--xmas-shadow);
+}
+
+.xmas-detail-cover {
+  max-height: 460px;
+  width: 100%;
+  max-width: 340px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 20px 44px rgba(15, 61, 46, 0.28);
+}
+
+/* Order Timeline */
+.xmas-timeline {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  gap: 0.5rem;
+}
+
+.xmas-timeline::before {
+  content: "";
+  position: absolute;
+  top: 17px;
+  left: 8%;
+  right: 8%;
+  height: 3px;
+  background: var(--xmas-border);
+  z-index: 0;
+}
+
+.xmas-timeline-step {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  flex: 1;
+}
+
+.xmas-timeline-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2.5px solid var(--xmas-border);
+  color: var(--xmas-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.xmas-timeline-step.done .xmas-timeline-dot {
+  background: var(--xmas-green);
+  border-color: var(--xmas-gold);
+  color: #fff;
+}
+
+.xmas-timeline-step.current .xmas-timeline-dot {
+  background: var(--xmas-red);
+  border-color: var(--xmas-gold-light);
+  color: #fff;
+  box-shadow: 0 0 0 4px rgba(139, 30, 36, 0.16);
+}
+
+/* Pagination */
+.xmas-pagination .page-link {
+  color: var(--xmas-green);
+  border-color: var(--xmas-border);
+  margin: 0 2px;
+  border-radius: 10px !important;
+  font-weight: 600;
+}
+
+.xmas-pagination .page-item.active .page-link {
+  background-color: var(--xmas-green);
+  border-color: var(--xmas-gold);
+  color: var(--xmas-gold-light);
+}
+
+.xmas-pagination .page-link:hover {
+  background-color: var(--xmas-gold-soft);
+  color: var(--xmas-red);
+}
+
+/* Auth Card */
+.xmas-auth-card {
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid var(--xmas-border);
+  box-shadow: 0 20px 50px rgba(15, 61, 46, 0.14);
+  background: #fff;
+}
+
+.xmas-auth-side {
+  background: linear-gradient(155deg, var(--xmas-green-dark) 0%, var(--xmas-green) 58%, var(--xmas-red-dark) 100%);
+  color: #fff;
+}
+
+/* Footer */
+.xmas-footer {
+  background: linear-gradient(180deg, var(--xmas-green) 0%, var(--xmas-green-dark) 100%);
+  color: rgba(255, 255, 255, 0.88);
+  border-top: 3px solid var(--xmas-gold);
+  position: relative;
+  z-index: 2;
+}
+
+.xmas-footer a {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.xmas-footer a:hover {
+  color: var(--xmas-gold-light);
+}
+
+/* Toast Notification */
+.xmas-toast-stack {
+  position: fixed;
+  top: 86px;
+  right: 18px;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: min(380px, calc(100vw - 36px));
+}
+
+.xmas-toast {
+  background: #fff;
+  border-radius: 14px;
+  border-left: 5px solid var(--xmas-green);
+  box-shadow: 0 12px 32px rgba(9, 38, 29, 0.22);
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  animation: xmas-slide-in 0.22s ease;
+}
+
+.xmas-toast.error {
+  border-left-color: var(--xmas-red);
+}
+
+.xmas-toast.warning {
+  border-left-color: var(--xmas-gold);
+}
+
+@keyframes xmas-slide-in {
+  from {
+    transform: translateX(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Responsive tweaks */
+@media (max-width: 991.98px) {
+  .xmas-nav-link {
+    display: inline-block;
+    margin: 2px 0;
+  }
+  .xmas-gift-section {
+    padding: 1.5rem 1.15rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .xmas-hero-stats {
+    grid-template-columns: 1fr;
+  }
+  .xmas-timeline {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .xmas-timeline::before {
+    display: none;
+  }
+  .xmas-timeline-step {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-align: left;
+  }
+}

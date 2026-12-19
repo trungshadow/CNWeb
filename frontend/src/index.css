@@ -1,8 +1,132 @@
+:root {
+  --xmas-red: #8b1e24;
+  --xmas-red-dark: #69141a;
+  --xmas-red-soft: #f9ecec;
+  --xmas-green: #0f3d2e;
+  --xmas-green-mid: #175440;
+  --xmas-green-dark: #09261d;
+  --xmas-gold: #c9a043;
+  --xmas-gold-light: #e7cb83;
+  --xmas-gold-soft: #fbf4e2;
+  --xmas-cream: #faf6ef;
+  --xmas-surface: #ffffff;
+  --xmas-ink: #1e2421;
+  --xmas-muted: #5f6863;
+  --xmas-border: #e6dfd1;
+  --xmas-shadow: 0 10px 30px rgba(15, 61, 46, 0.08);
+  --xmas-shadow-hover: 0 16px 38px rgba(15, 61, 46, 0.15);
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background: #f8f9fa;
-  color: #212529;
+  font-family: var(--font-body);
+  background-color: var(--xmas-cream);
+  color: var(--xmas-ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
-a { text-decoration: none; }
-main { min-height: 65vh; }
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+}
+
+a {
+  text-decoration: none;
+  color: var(--xmas-green);
+}
+
+a:hover {
+  color: var(--xmas-red);
+}
+
+main {
+  min-height: 68vh;
+  position: relative;
+  z-index: 2;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--xmas-gold);
+  box-shadow: 0 0 0 0.2rem rgba(201, 160, 67, 0.22);
+}
+
+.btn-xmas-primary {
+  background: linear-gradient(135deg, var(--xmas-red) 0%, var(--xmas-red-dark) 100%);
+  color: #fff;
+  border: 1px solid var(--xmas-red-dark);
+  font-weight: 600;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.btn-xmas-primary:hover,
+.btn-xmas-primary:focus {
+  color: #fff;
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(139, 30, 36, 0.28);
+}
+
+.btn-xmas-primary:disabled {
+  opacity: 0.65;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-xmas-green {
+  background: linear-gradient(135deg, var(--xmas-green-mid) 0%, var(--xmas-green) 100%);
+  color: #fff;
+  border: 1px solid var(--xmas-green-dark);
+  font-weight: 600;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn-xmas-green:hover,
+.btn-xmas-green:focus {
+  color: #fff;
+  background: linear-gradient(135deg, var(--xmas-green) 0%, var(--xmas-green-dark) 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(15, 61, 46, 0.25);
+}
+
+.btn-xmas-gold {
+  background: linear-gradient(135deg, var(--xmas-gold-light) 0%, var(--xmas-gold) 100%);
+  color: var(--xmas-green-dark);
+  border: 1px solid #b58c30;
+  font-weight: 700;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn-xmas-gold:hover,
+.btn-xmas-gold:focus {
+  color: var(--xmas-green-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(201, 160, 67, 0.35);
+}
+
+.btn-xmas-outline {
+  border: 1.5px solid var(--xmas-green);
+  color: var(--xmas-green);
+  background: transparent;
+  font-weight: 600;
+}
+
+.btn-xmas-outline:hover {
+  background: var(--xmas-green);
+  color: #fff;
+}
+
+.xmas-card {
+  background: var(--xmas-surface);
+  border: 1px solid var(--xmas-border);
+  border-radius: 16px;
+  box-shadow: var(--xmas-shadow);
+}

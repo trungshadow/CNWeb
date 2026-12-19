@@ -1,71 +1,92 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { cartApi } from "../services/api";
+import { useAuth } from "./AuthContext";
 
 const CartContext = createContext(null);
 
+const EMPTY_CART = {
+  items: [],
+  totalQuantity: 0,
+  subtotal: 0,
+  total: 0,
+  hasStockIssue: false,
+};
+
 export function CartProvider({ children }) {
-  const [cartItems, setCartItems] = useState(() => {
-    try {
-      return JSON.parse(localStorage.getItem("cartItems") || "[]");
-    } catch {
-      localStorage.removeItem("cartItems");
-      return [];
-    }
-  });
+  const { user, loading: authLoading } = useAuth();
+  const [cart, setCart] = useState(EMPTY_CART);
+  const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    localStorage.setItem("cartItems", JSON.stringify(cartItems));
-  }, [cartItems]);
-
-  const addToCart = (book) => {
-    setCartItems((items) => {
-      const existing = items.find((item) => item.id === book.id);
-      if (existing) {
-        return items.map((item) =>
-          item.id === book.id
-            ? { ...item, quantity: item.quantity + 1 }
-            : item
-        );
-      }
-      return [...items, { ...book, quantity: 1 }];
+  const applyCartResponse = (data) => {
+    setCart({
+      items: data.items || [],
+      totalQuantity: Number(data.totalQuantity || 0),
+      subtotal: Number(data.subtotal || 0),
+      total: Number(data.total || 0),
+      hasStockIssue: Boolean(data.hasStockIssue),
     });
   };
 
-  const increaseQuantity = (id) => {
-    setCartItems((items) =>
-      items.map((item) =>
-        item.id === id ? { ...item, quantity: item.quantity + 1 } : item
-      )
-    );
-  };
+  const fetchCart = useCallback(async () => {
+    if (user?.vaiTro === "ADMIN") {
+      setCart(EMPTY_CART);
+      return;
+    }
+    setLoading(true);
+    try {
+      const data = await cartApi.getCart();
+      applyCartResponse(data);
+    } catch {
+      setCart(EMPTY_CART);
+    } finally {
+      setLoading(false);
+    }
+  }, [user?.vaiTro]);
 
-  const decreaseQuantity = (id) => {
-    setCartItems((items) =>
-      items
-        .map((item) =>
-          item.id === id ? { ...item, quantity: item.quantity - 1 } : item
-        )
-        .filter((item) => item.quantity > 0)
-    );
-  };
+  useEffect(() => {
+    if (!authLoading) {
+      fetchCart();
+    }
+  }, [authLoading, user?.maKhachHang, fetchCart]);
 
-  const removeFromCart = (id) => {
-    setCartItems((items) => items.filter((item) => item.id !== id));
-  };
+  const addToCart = useCallback(async (maSach, soLuong = 1) => {
+    const data = await cartApi.addItem(maSach, soLuong);
+    applyCartResponse(data);
+    return data;
+  }, []);
 
-  const clearCart = () => setCartItems([]);
+  const updateQuantity = useCallback(async (cartItemId, soLuong) => {
+    const data = await cartApi.updateItem(cartItemId, soLuong);
+    applyCartResponse(data);
+    return data;
+  }, []);
 
-  const totalQuantity = cartItems.reduce(
-    (sum, item) => sum + item.quantity, 0
-  );
-  const totalPrice = cartItems.reduce(
-    (sum, item) => sum + Number(item.price) * item.quantity, 0
-  );
+  const removeFromCart = useCallback(async (cartItemId) => {
+    const data = await cartApi.removeItem(cartItemId);
+    applyCartResponse(data);
+    return data;
+  }, []);
+
+  const clearCart = useCallback(async () => {
+    const data = await cartApi.clearCart();
+    applyCartResponse(data);
+    return data;
+  }, []);
 
   return (
     <CartContext.Provider
       value={{
-        cartItems, addToCart, increaseQuantity, decreaseQuantity,
-        removeFromCart, clearCart, totalQuantity, totalPrice
+        cartItems: cart.items,
+        totalQuantity: cart.totalQuantity,
+        subtotal: cart.subtotal,
+        totalPrice: cart.total,
+        hasStockIssue: cart.hasStockIssue,
+        loading,
+        fetchCart,
+        addToCart,
+        updateQuantity,
+        removeFromCart,
+        clearCart,
       }}
     >
       {children}
