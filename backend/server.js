@@ -13,12 +13,20 @@ const orderRoutes = require("./routes/orderRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 
 const app = express();
-const PORT = Number(process.env.PORT || 5000);
+const PORT = Number(process.env.PORT || 5001);
 
-const allowedOrigins = (process.env.FRONTEND_URL || "http://localhost:3000")
+const envOrigins = (process.env.FRONTEND_URL || "")
   .split(",")
   .map((s) => s.trim())
   .filter(Boolean);
+
+const allowedOrigins = Array.from(
+  new Set([
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    ...envOrigins,
+  ])
+);
 
 app.use(
   cors({
@@ -26,10 +34,16 @@ app.use(
       if (!origin || allowedOrigins.includes(origin)) {
         return callback(null, true);
       }
-      return callback(new Error("Nguồn truy cập (CORS) không được phép."));
+      const corsErr = new Error(
+        `Nguồn truy cập (CORS) không được phép: ${origin}`
+      );
+      corsErr.statusCode = 403;
+      return callback(corsErr);
     },
     credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization", "X-Session-Id"],
+    exposedHeaders: ["Content-Disposition"],
   })
 );
 

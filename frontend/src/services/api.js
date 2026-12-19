@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API_BASE_URL =
-  process.env.REACT_APP_API_URL || "http://localhost:5000/api";
+  process.env.REACT_APP_API_URL || "http://localhost:5001/api";
 
 const TOKEN_KEY = "cbs_auth_token";
 const SESSION_KEY = "cbs_guest_session_id";

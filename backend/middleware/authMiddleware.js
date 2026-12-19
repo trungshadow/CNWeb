@@ -1,15 +1,14 @@
 const jwt = require("jsonwebtoken");
 const { mapSqlError } = require("../config/database");
 
-const JWT_SECRET = process.env.JWT_SECRET;
-
 function getJwtSecret() {
-  if (!JWT_SECRET || JWT_SECRET.length < 16) {
+  const secret = process.env.JWT_SECRET;
+  if (!secret || secret.length < 16) {
     throw new Error(
       "JWT_SECRET chưa được cấu hình an toàn trong backend/.env (tối thiểu 16 ký tự)."
     );
   }
-  return JWT_SECRET;
+  return secret;
 }
 
 function extractBearerToken(req) {

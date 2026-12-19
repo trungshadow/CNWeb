@@ -4,4 +4,5 @@ build/
 .env.*
 !.env.example
 *.log
-.DS_Store
+.DS_Storebackend/.env
+backend/.env
